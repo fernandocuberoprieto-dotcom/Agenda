@@ -48,9 +48,9 @@ header h1{font-size:clamp(32px,5vw,48px)}
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:8px;padding-bottom:90px}
 @media(max-width:600px){main .wrap{padding-left:6px;padding-right:6px}}
 .calh{gap:8px}
-@media (display-mode:standalone){main .wrap{padding-top:56px!important}:root{--topx:136px}}
-.pwa main .wrap{padding-top:56px!important}
-:root.pwa{--topx:136px}
+@media (display-mode:standalone){main .wrap{padding-top:44px!important}:root{--topx:124px}}
+.pwa main .wrap{padding-top:44px!important}
+:root.pwa{--topx:124px}
 .calh h2{flex:1;text-align:left;cursor:pointer}
 .calh .sm{width:32px!important;height:32px!important;font-size:17px;border-radius:8px;flex:none;padding:0}
 .calh .theme.sm svg{width:16px;height:16px}
@@ -69,7 +69,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top
 .calh h2{font-size:17px;text-transform:capitalize}
 .nav{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.dn{text-align:center;font-size:12px;font-weight:700;color:var(--ink);padding:4px 0;background:var(--bg)}
+.dn{text-align:center;font-size:11px;line-height:14px;font-weight:700;color:var(--ink);padding:1px 0;background:var(--bg)}
 .d{min-height:96px;border:0;border-radius:0;background:var(--bg);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;padding:5px;text-align:left;font-weight:500}
 .d{cursor:pointer}
 .num,.ev,.sh{border:0;font:inherit;color:inherit;cursor:pointer}
@@ -106,6 +106,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top
     <section class="cal" aria-label="Calendario">
       <div class="calh">
         <h2 id="mes" title="Volver al mes actual"></h2>
+        <button class="nav sm" id="yopen" aria-label="Ver el año entero" title="Ver el año"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
       </div>
       <div class="grid" id="grid"></div>
       <div class="leg" id="leg" hidden></div>
@@ -243,7 +244,7 @@ dialog h2{font-size:26px}
     <div class="f" data-s="estudio" id="wpl"><label for="fpl">Del planning</label><select id="fpl"></select></div>
     <div class="f" data-s="estudio"><label for="fet">Tipo</label><select id="fet"><option value="">Elige…</option><option>Desarrollo</option><option>Callejero</option><option>Test</option><option>Repaso</option></select></div>
     <div class="f" id="wte"><label for="fte" id="lte">Tema</label><select id="fte"></select></div>
-    <div class="f" data-s="evento" id="wev"><label for="fev">Tipo</label><select id="fev"><option value="">Elige…</option><option>Psicóloga</option><option>Peluquero</option><option>Fisio</option><option>Consulta médica</option><option>Viaje</option><option>Otro</option></select></div>
+    <div class="f" data-s="evento" id="wev"><label for="fev">Tipo</label><select id="fev"><option value="">Elige…</option><option>Psicóloga</option><option>Peluquero</option><option>Fisio</option><option>Consulta médica</option><option>Viaje</option><option>Tarea</option><option>Otro</option></select></div>
     <div class="f" id="wlug" hidden><label for="flug">Lugar</label><input id="flug" maxlength="80" autocomplete="off"></div>
     <div class="f" data-s="evento tarea estudio" id="wti"><label for="fti" id="ltit">Título</label><input id="fti" maxlength="120" autocomplete="off"></div>
     <div class="row">
@@ -393,6 +394,33 @@ dialog form.quick{padding:0;display:flex;gap:8px}
     <h2 tabindex="-1" autofocus style="outline:none">Cambiar horas</h2>
     <div class="dbtn chb" style="flex-direction:column"><button type="button" class="b-edit" id="chall">Cambiar todos los turnos</button><button type="button" class="b-sec" id="chone">Cambiar solo este día</button><button type="button" class="b-sec" id="chcan" style="background:transparent">Cancelar</button></div>
   </div>
+</dialog>
+<style>
+#ydv{width:min(920px,calc(100% - 16px));max-width:100%;height:calc(100dvh - 32px);max-height:100%;overflow:hidden;flex-direction:column}
+#ydv[open]{display:flex}
+.yh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.yh h2{flex:1;font-size:20px}
+.yh .sm{width:32px;height:32px;font-size:16px;border-radius:8px;padding:0;flex:none}
+.yb{flex:1;overflow:auto;padding:10px 8px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;align-content:start}
+@media(min-width:700px){.yb{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ym h3{margin:0 0 4px;font-size:14px}
+.ym h3 button{background:none;border:0;padding:2px 0;font:inherit;font-weight:700;color:var(--ink);text-transform:capitalize;cursor:pointer}
+.ym.cur h3 button{color:#c2410c}
+.yg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.yg span{font-size:8.5px;color:var(--mut);font-weight:700}
+.yg button{background:none;border:0;padding:0;margin:0;height:20px;font:500 10.5px/1 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;position:relative;cursor:pointer;border-radius:50%}
+.yg button.has::after{content:"";position:absolute;left:50%;bottom:1px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--mut)}
+.yg button.tod{background:var(--co);color:#1b0b07;font-weight:700}
+.yg button.we{color:var(--mut)}
+</style>
+<dialog id="ydv" aria-labelledby="ytit">
+  <div class="yh">
+    <h2 id="ytit"></h2>
+    <button class="nav sm" id="yprev" aria-label="Año anterior">‹</button>
+    <button class="nav sm" id="ynext" aria-label="Año siguiente">›</button>
+    <button class="nav sm" id="yclose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="yb" id="yb"></div>
 </dialog>
 <dialog id="cdlg">
   <div class="dbody">
@@ -690,6 +718,28 @@ $('#grid').addEventListener('click',e=>{if(e.target.closest('[data-e]'))return;c
 {let sx=null,sy=0;const c=$('section.cal');
 c.addEventListener('touchstart',e=>{if(e.touches.length!==1){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 c.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){view.setMonth(view.getMonth()+(dx<0?1:-1));renderCal()}},{passive:true});}
+/* ---------- vista del año ---------- */
+const ydv=$('#ydv');let yy=new Date().getFullYear();
+function renderYear(){
+  $('#ytit').textContent=yy;
+  const hk=hoyK(),now=new Date(),out=[];
+  for(let m=0;m<12;m++){
+    const f=new Date(yy,m,1),off=(f.getDay()+6)%7,dim=new Date(yy,m+1,0).getDate();
+    let g=['L','M','X','J','V','S','D'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(off).replace(/<i><\/i>/g,'<span></span>');
+    for(let d=1;d<=dim;d++){const k=key(new Date(yy,m,d)),wd=(off+d-1)%7;g+=`<button data-yd="${k}" class="${k===hk?'tod ':''}${wd>4?'we ':''}${onDay(k).length?'has':''}" aria-label="${esc(largo(k))}">${d}</button>`}
+    out.push(`<div class="ym${yy===now.getFullYear()&&m===now.getMonth()?' cur':''}"><h3><button data-ym="${m}">${MES[m]}</button></h3><div class="yg">${g}</div></div>`);
+  }
+  $('#yb').innerHTML=out.join('');
+}
+$('#yopen').onclick=()=>{yy=view.getFullYear();renderYear();ydv.showModal()};
+$('#yprev').onclick=()=>{yy--;renderYear()};
+$('#ynext').onclick=()=>{yy++;renderYear()};
+$('#yclose').onclick=()=>ydv.close();
+$('#yb').addEventListener('click',e=>{
+  const m=e.target.closest('[data-ym]'),d=e.target.closest('[data-yd]');
+  if(m){view=new Date(yy,+m.dataset.ym,1);ydv.close();renderCal()}
+  else if(d){ydv.close();openDay(d.dataset.yd)}
+});
 $('#mes').onclick=()=>{const t=new Date();view=new Date(t.getFullYear(),t.getMonth(),1);renderCal()};
 $('#dprev').onclick=()=>{pick(addD(sel,-1));scrollDV()};
 $('#dnext').onclick=()=>{pick(addD(sel,1));scrollDV()};
@@ -745,7 +795,7 @@ function setTipo(t){
   if(typeof fillPl==='function')fillPl();
   syncEv();
 }
-const EVO=['Psicóloga','Peluquero','Fisio','Consulta médica','Viaje'];
+const EVO=['Psicóloga','Peluquero','Fisio','Consulta médica','Viaje','Tarea'];
 const EVFIX={'Psicóloga':'granate','Peluquero':'marron','Viaje':'amarillo'};
 function syncEv(u){const trip=ftipo==='evento'&&$('#fev').value==='Viaje',rr=$('#fre').closest('.row');$('#wvf').hidden=!trip;$('#wlug').hidden=!trip;rr.hidden=trip;if(ftipo!=='evento')return;$('#wfin').hidden=trip;$('#wdu').hidden=trip||['Consulta médica','Otro'].includes($('#fev').value);if(trip){$('#fre').value='no';$('#wun').hidden=true}$('#lfe').textContent=trip?'Desde':$('#fre').value==='no'?'Fecha':'Empieza el';const v=$('#fev').value,du=$('#fdu'),fx=EVFIX[v];$('#wti').hidden=v!=='Otro';$('#wco').hidden=!!fx;
   if(fx){fcolor=fx;paintSw()}else if(u&&Object.values(EVFIX).includes(fcolor)){fcolor='';paintSw()}
@@ -987,13 +1037,13 @@ $('#ifile').addEventListener('change',async e=>{
   }catch(err){$('#ires').textContent='No se pudo leer el archivo. Asegúrate de que es un .ics.'}
 });
 
-/* ---------- horas de 15 en 15 minutos ---------- */
+/* ---------- horas de 5 en 5 minutos ---------- */
 const VDESC=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
 const QTIMES=Array.from({length:96},(_,n)=>pad(Math.floor(n/4))+':'+pad(n%4*15));
 function timePick(id){
   const inp=$('#'+id);if(!inp)return;
   const req=inp.required;inp.required=false;inp.type='hidden';
-  const MM=['00','15','30','45'];
+  const MM=Array.from({length:12},(_,n)=>pad(n*5));
   const w=document.createElement('span');w.className='tp';
   const hs=document.createElement('select');hs.id=id+'_s';hs.setAttribute('aria-label','Hora');if(req)hs.required=true;
   hs.innerHTML='<option value="">--</option>'+Array.from({length:24},(_,n)=>`<option>${pad(n)}</option>`).join('');
