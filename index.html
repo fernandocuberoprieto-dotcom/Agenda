@@ -48,10 +48,11 @@ header h1{font-size:clamp(32px,5vw,48px)}
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:8px;padding-bottom:90px}
 @media(max-width:600px){main .wrap{padding-left:6px;padding-right:6px}}
 .calh{gap:8px}
-@media (display-mode:standalone){main .wrap{padding-top:44px!important}:root{--topx:124px}}
-.pwa main .wrap{padding-top:44px!important}
-:root.pwa{--topx:124px}
+@media (display-mode:standalone){main .wrap{padding-top:40px!important}:root{--topx:120px}}
+.pwa main .wrap{padding-top:40px!important}
+:root.pwa{--topx:120px}
 .calh h2{flex:1;text-align:left;cursor:pointer}
+.calh .hoyb{width:auto!important;min-width:46px;padding:0 10px!important;font-size:14px!important;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .calh .sm{width:32px!important;height:32px!important;font-size:17px;border-radius:8px;flex:none;padding:0}
 .calh .theme.sm svg{width:16px;height:16px}
 .calh .theme.sm{border-radius:16px}
@@ -106,6 +107,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top
     <section class="cal" aria-label="Calendario">
       <div class="calh">
         <h2 id="mes" title="Volver al mes actual"></h2>
+        <button class="nav sm hoyb" id="ytoday" aria-label="Volver al día actual" title="Volver al día actual">Hoy</button>
         <button class="nav sm" id="yopen" aria-label="Ver el año entero" title="Ver el año"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
       </div>
       <div class="grid" id="grid"></div>
@@ -731,6 +733,7 @@ function renderYear(){
   }
   $('#yb').innerHTML=out.join('');
 }
+$('#ytoday').onclick=()=>{const t=new Date();view=new Date(t.getFullYear(),t.getMonth(),1);sel=hoyK();renderCal()};
 $('#yopen').onclick=()=>{yy=view.getFullYear();renderYear();ydv.showModal()};
 $('#yprev').onclick=()=>{yy--;renderYear()};
 $('#ynext').onclick=()=>{yy++;renderYear()};
